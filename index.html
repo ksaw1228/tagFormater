@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tag Formatter</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+        }
+        textarea:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .copy-btn {
+            background-color: #28a745;
+        }
+        .copy-btn:hover {
+            background-color: #1e7e34;
+        }
+        .result-section {
+            margin-top: 20px;
+        }
+        #output {
+            background-color: #f8f9fa;
+        }
+        .example {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+        .example strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+        .example code {
+            display: block;
+            padding: 8px;
+            background: #fff;
+            border-radius: 4px;
+            margin-top: 5px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tag Formatter</h1>
+    <div class="container">
+        <div>
+            <label for="input">입력 (# 태그)</label>
+            <textarea id="input" placeholder="#태그1#태그2#태그3...">#강아지 식기#강아지 유리식기#강아지급수기#강아지도자기그릇</textarea>
+        </div>
+
+        <button onclick="convert()">변환하기</button>
+
+        <div class="result-section">
+            <label for="output">결과 (콤마 구분)</label>
+            <textarea id="output" readonly placeholder="변환 결과가 여기에 표시됩니다"></textarea>
+            <button class="copy-btn" onclick="copyResult()">결과 복사</button>
+        </div>
+
+        <div class="example">
+            <strong>사용법:</strong>
+            <span>첫 번째 #는 제거되고, 나머지 #는 콤마(,)로 변환됩니다.</span>
+            <code>입력: #태그1#태그2#태그3</code>
+            <code>결과: 태그1,태그2,태그3</code>
+        </div>
+    </div>
+
+    <script>
+        function convert() {
+            const input = document.getElementById('input').value;
+            const output = document.getElementById('output');
+
+            if (!input.trim()) {
+                output.value = '';
+                return;
+            }
+
+            // 첫 번째 #를 제거하고 나머지 #를 ,로 변경
+            let result = input;
+            if (result.startsWith('#')) {
+                result = result.substring(1);
+            }
+            result = result.replace(/#/g, ',');
+
+            output.value = result;
+        }
+
+        function copyResult() {
+            const output = document.getElementById('output');
+            output.select();
+            document.execCommand('copy');
+
+            // 복사 완료 피드백
+            const btn = document.querySelector('.copy-btn');
+            const originalText = btn.textContent;
+            btn.textContent = '복사됨!';
+            setTimeout(() => {
+                btn.textContent = originalText;
+            }, 1500);
+        }
+
+        // 페이지 로드 시 자동 변환
+        document.addEventListener('DOMContentLoaded', convert);
+    </script>
+</body>
+</html>
